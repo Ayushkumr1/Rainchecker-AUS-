@@ -1,101 +1,84 @@
-# Australian Weather Rain Prediction
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:1E40AF,100:60A5FA&height=170&section=header&text=Rainchecker%20AUS&fontSize=42&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=Australian%20Next-Day%20Rainfall%20Prediction%20with%20ML&descAlignY=62&descSize=16" width="100%" alt="Rainchecker AUS Banner" />
+
+<a href="https://github.com/Ayushkumr1/Rainchecker-AUS-">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=1000&color=60A5FA&center=true&vCenter=true&width=640&lines=85.55%25+Accuracy+with+XGBoost+Random+Forest;145,460+Daily+Weather+Records+%C2%B7+23+Features;Will+It+Rain+Tomorrow+Across+Australia%3F" alt="Typing SVG" />
+</a>
+
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Best%20Accuracy-85.55%25-238636?style=flat-square" alt="85.55% Accuracy" />
+  <img src="https://img.shields.io/badge/Rows-145,460-1D4ED8?style=flat-square" alt="145,460 Rows" />
+  <img src="https://img.shields.io/badge/Library-XGBoost%20%2B%20sklearn-189AB4?style=flat-square" alt="XGBoost + sklearn" />
+</p>
+
+</div>
+
+---
 
 ## Overview
-This project implements machine learning models to predict rainfall in Australia using historical weather data. The goal is to accurately forecast whether it will rain tomorrow based on various meteorological features.
 
-## Dataset
-- **Source**: Australian Weather Dataset (`weatherAUS.csv`)
-- **Size**: 145,460 records with 23 features
-- **Target Variable**: RainTomorrow (Binary: Yes/No)
-- **Features**: Temperature, Humidity, Pressure, Wind Direction, Rainfall, etc.
+Machine learning forecasting project built on **10 years of daily Australian meteorological observations** (`weatherAUS.csv`) to answer a simple question: **Will it rain tomorrow?** (`RainTomorrow`: Yes/No).
 
-## Features
-- **MinTemp/MaxTemp**: Daily temperature range
-- **Rainfall**: Amount of rainfall
-- **Humidity**: Morning and afternoon humidity levels
-- **WindGustDir/WindGustSpeed**: Wind gust direction and speed
-- **WindDir9am/WindDir3pm**: Wind direction at 9 AM and 3 PM
-- **WindSpeed9am/WindSpeed3pm**: Wind speed at 9 AM and 3 PM
-- **Cloud9am/Cloud3pm**: Cloud coverage at 9 AM and 3 PM
-- **Location**: Australian city/location
-- **RainToday**: Whether it rained today
+---
 
-## Data Preprocessing
-1. **Missing Value Treatment**: 
-   - Numerical features: Filled with mean values
-   - Categorical features: Filled with mode values
-2. **Feature Engineering**:
-   - Label encoding for categorical variables
-   - Removed redundant features (Date, duplicate temperature/humidity readings)
-3. **Outlier Detection**: Z-score method to remove statistical outliers
-4. **Duplicate Removal**: Eliminated 410 duplicate records
+## Model Benchmark Results
 
-## Models Implemented
+| Model | Accuracy | F1-Score | Precision | Recall |
+| :--- | :---: | :---: | :---: | :---: |
+| **XGBoost Random Forest** 🏆 | **`85.55%`** | **`59.24%`** | `72.31%` | **`50.18%`** |
+| **XGBoost Decision Tree** | `85.42%` | `58.28%` | `72.69%` | `48.63%` |
+| **Random Forest (`sklearn`)** | `84.99%` | `55.26%` | **`73.45%`** | `44.29%` |
+| **Decision Tree (`sklearn`)** | `77.39%` | `47.80%` | `46.24%` | `49.47%` |
 
-### 1. Decision Tree (sklearn)
-- **Accuracy**: 77.39%
-- **F1-Score**: 47.80%
-- **Precision**: 46.24%
-- **Recall**: 49.47%
+---
 
-### 2. Random Forest (sklearn)
-- **Accuracy**: 84.99%
-- **F1-Score**: 55.26%
-- **Precision**: 73.45%
-- **Recall**: 44.29%
+## Dataset & Preprocessing
 
-### 3. XGBoost Random Forest
-- **Accuracy**: 85.55%
-- **F1-Score**: 59.24%
-- **Precision**: 72.31%
-- **Recall**: 50.18%
+- **Dataset:** `weatherAUS.csv` — **`145,460` records**, **`23` features** (`Location`, `MinTemp/MaxTemp`, `Rainfall`, `Humidity9am/3pm`, `WindGustDir/Speed`, `WindDir/Speed`, `Cloud9am/3pm`, `RainToday`)
+- **Missing Values:** Mean imputation for numeric features · Mode imputation for categorical features
+- **Feature Engineering:** Label encoding for categoricals · removed redundant date/duplicate temp & humidity fields
+- **Cleaning:** Removed **`410` duplicate rows** and filtered statistical outliers using the **Z-score** method
 
-### 4. XGBoost Decision Tree
-- **Accuracy**: 85.42%
-- **F1-Score**: 58.28%
-- **Precision**: 72.69%
-- **Recall**: 48.63%
+### Key Findings
+- **XGBoost models consistently outperformed** standard `sklearn` trees
+- **Temperature and humidity** emerged as the strongest predictors
+- Class imbalance toward `"No Rain"` makes **F1 and recall** essential alongside accuracy
 
-## Key Findings
-- **Best Performing Model**: XGBoost Random Forest (85.55% accuracy)
-- **Class Imbalance**: Dataset has more "No Rain" predictions than "Rain" predictions
-- **Feature Importance**: Temperature and humidity are key predictors
-- **Model Comparison**: XGBoost implementations consistently outperformed sklearn models
+---
 
-## Technologies Used
-- **Python**: Primary programming language
-- **Pandas**: Data manipulation and analysis
-- **NumPy**: Numerical computations
-- **Scikit-learn**: Machine learning algorithms
-- **XGBoost**: Gradient boosting framework
-- **Matplotlib/Seaborn**: Data visualization
-- **Missingno**: Missing data visualization
+## Tech Stack
 
-## Project Structure
-```
-├── Rain Pred (RF,DT).ipynb    # Main Jupyter notebook
-├── weatherAUS.csv             # Dataset
-├── README.md                  # Project documentation
-└── linkedin_description.txt   # LinkedIn project description
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-189AB4?style=flat-square)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikit-learn&logoColor=white)
+![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-11557C?style=flat-square)
+![Seaborn](https://img.shields.io/badge/Seaborn-4C72B0?style=flat-square)
+![missingno](https://img.shields.io/badge/missingno-475569?style=flat-square)
+![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white)
+
+---
+
+## Quick Start
+
+```bash
+git clone https://github.com/Ayushkumr1/Rainchecker-AUS-.git
+cd Rainchecker-AUS-
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-## Usage
-1. Clone the repository
-2. Install required dependencies:
-   ```bash
-   pip install pandas numpy scikit-learn xgboost matplotlib seaborn missingno
-   ```
-3. Open `Rain Pred (RF,DT).ipynb` in Jupyter Notebook
-4. Run all cells to reproduce the analysis
-
-## Author
-**Ayush Kumar**
-
+Open `Rain Pred (RF,DT).ipynb` and run all cells to reproduce the benchmarks.
 
 ## Future Improvements
-- Implement deep learning models (Neural Networks)
-- Add feature selection techniques
-- Try ensemble methods combining multiple models
-- Implement cross-validation for better model evaluation
-- Add real-time prediction capabilities
 
+- Deep learning / tabular neural network experiments
+- Feature selection & stacked ensemble methods
+- Stratified cross-validation and real-time forecast API
+
+Built by **[Ayush Kumar](https://github.com/Ayushkumr1)**.
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:60A5FA,100:0D1117&height=100&section=footer" width="100%" alt="Footer Wave" />
