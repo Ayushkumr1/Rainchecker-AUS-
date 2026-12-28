@@ -11,6 +11,7 @@
   <img src="https://img.shields.io/badge/Best%20Accuracy-85.55%25-238636?style=flat-square" alt="85.55% Accuracy" />
   <img src="https://img.shields.io/badge/Rows-145,460-1D4ED8?style=flat-square" alt="145,460 Rows" />
   <img src="https://img.shields.io/badge/Library-XGBoost%20%2B%20sklearn-189AB4?style=flat-square" alt="XGBoost + sklearn" />
+  <a href="https://ayushkumr1.github.io/Rainchecker-AUS-/"><img src="https://img.shields.io/badge/Live%20Interactive%20Demo-GitHub%20Pages-238636?style=flat-square&logo=githubpages&logoColor=white" alt="Live Interactive Demo" /></a>
 </p>
 
 </div>
